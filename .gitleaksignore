@@ -1,0 +1,10 @@
+# Security run 46495382159, Gitleaks 8.24.3. Commit-scoped synthetic redaction fixtures.
+
+# Contract test: truncated private-key marker with an invalid synthetic body in a temporary log.
+de7cf079f7f79702b17d1a668d69e6540e740f62:tests/contract/test_ci_evidence_redaction.py:private-key:350
+# Integration test: private-key marker and repeated synthetic body used to cross the CLI byte limit.
+de7cf079f7f79702b17d1a668d69e6540e740f62:tests/integration/test_ci_evidence_redaction.py:private-key:751
+# Unit test: synthetic github_token value in an in-memory report redaction assertion.
+de7cf079f7f79702b17d1a668d69e6540e740f62:tests/unit/test_redaction_residual.py:generic-api-key:297
+# Unit test: synthetic db_password value in a separate in-memory report redaction assertion.
+de7cf079f7f79702b17d1a668d69e6540e740f62:tests/unit/test_redaction_residual.py:generic-api-key:298
