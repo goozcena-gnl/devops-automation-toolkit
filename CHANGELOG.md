@@ -12,6 +12,7 @@ This is a **draft candidate**, not a published release or tag. The major-version
 
 - Kubernetes Triage no longer collects cluster-scoped Nodes by default. Set `tools.kube-triage.allow_cluster_scope: true` in a reviewed configuration when Node evidence is required; without it, the report records an intentional exclusion and partial evidence (#76).
 - Live Kubernetes Upgrade Readiness requires explicit `tools.kube-upgrade-readiness.allow_cluster_scope: true`, with authorized contexts, servers, and cross-namespace RBAC. Without approval, it exits with safety-blocked code `7`. Offline `--snapshot` remains supported (#76).
+- An explicit `allowed_contexts: []` denies every context, including the active context selected implicitly. An explicit `allowed_namespaces: []` denies every namespace, including `--all-namespaces`. Both denials exit `7`. Before upgrading, replace empty lists with approved names or omit the key only if policy permits unrestricted selection for that dimension.
 - Kubernetes Triage and Rightsize authorize effective context, namespace, API endpoint and response scope before remote requests; Rightsize uses namespaced Pods and PodMetrics list endpoints (#76).
 
 ### Fixed

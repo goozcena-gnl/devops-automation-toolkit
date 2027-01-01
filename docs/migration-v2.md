@@ -49,9 +49,15 @@ tools:
 
 Use `--config <reviewed-policy.yaml>` and a deliberately selected `--context`. Set `allow_cluster_scope: true` **only** after verifying cluster-wide read permissions and operational scope. If that is not authorized, use `--snapshot <file>` to analyze existing, approved local evidence without live access.
 
+Even when all authorized live reads succeed, Upgrade Readiness sets `metadata.partial=true` because discovery cannot establish whether external clients use deprecated APIs. Expect exit `5` unless findings meet the configured threshold (exit `1`). Inspect `extensions.collection_notes` to distinguish this limitation from read failures. Review audit logs and client manifests for evidence of actual usage.
+
 ## Kubernetes Rightsize
 
 Namespaced Pods and PodMetrics are read from explicit namespaced API routes. Namespace `payments` requires `list` on Pods and `metrics.k8s.io` PodMetrics in `payments`; `--all-namespaces` requires explicit scope and authorization. Errors, empty metrics for non-empty pod inventories, and cross-namespace responses do not result in false-complete findings. Review partial exit `5` handling.
+
+## Kubernetes allowlists
+
+An explicit `allowed_contexts: []` denies every context, including the active context selected implicitly. An explicit `allowed_namespaces: []` denies every namespace, including `--all-namespaces`. Both denials exit `7`. Before upgrading, replace empty lists with approved names or omit the key only if policy permits unrestricted selection for that dimension. Select the intended context and namespace explicitly and verify them against the effective policy. A namespace allowlist also blocks all-namespace collection.
 
 ## IaC validation and Secret Sentinel
 

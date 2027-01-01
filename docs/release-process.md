@@ -41,11 +41,11 @@ The pre-release is built as PEP 440 `2.0.0rc1` (wheel/sdist filenames); the futu
 ## Tag and GitHub release
 
 1. Commit the release changes.
-2. **Only after human approval and merge**, create the annotated `v2.0.0-rc.1` prerelease tag at the exact reviewed release commit. Python package version is `2.0.0rc1`; the release workflow normalizes that equivalence.
+2. **Only after human approval and merge**, create the annotated `v2.0.0-rc.1` prerelease tag at the exact reviewed release commit. Python package version is `2.0.0rc1`; the release checker requires the exact tag `v2.0.0-rc.1` for this version and rejects alternative spellings.
 3. Push the tag.
 4. The release workflow validates, builds, checks, and hashes the distributions and complete source archive.
 5. Download the validated `release-assets` artifact from the tag workflow run.
-6. Create the GitHub Release manually or from an approved release-management process, attach every validated asset, and generate release notes.
+6. Create a draft GitHub Release, select **Set as a pre-release**, and leave **Set as the latest release** unchecked. Attach every validated asset, verify the checksums, and generate release notes. Keep the draft until checks pass and publication is explicitly approved. Publish only as a pre-release so the stable release remains Latest.
 7. Review the published checksums and install the attached wheel in a fresh environment.
 
 The release must remain a draft until the release-commit checks pass. Do not create or push the `v2.0.0-rc.1` tag while preparing the candidate PR or merely to populate a draft release; tag creation is the explicit promotion gate after CI approval.
