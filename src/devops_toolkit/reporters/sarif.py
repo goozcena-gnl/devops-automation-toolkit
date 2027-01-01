@@ -30,17 +30,12 @@ def _result(finding: Finding) -> dict[str, Any]:
         },
     }
     if finding.evidence.location:
-        region: dict[str, int] = {}
-        if finding.evidence.line:
-            region["startLine"] = finding.evidence.line
-        result["locations"] = [
-            {
-                "physicalLocation": {
-                    "artifactLocation": {"uri": finding.evidence.location},
-                    "region": region,
-                }
-            }
-        ]
+        physical_location: dict[str, Any] = {
+            "artifactLocation": {"uri": finding.evidence.location},
+        }
+        if finding.evidence.line is not None:
+            physical_location["region"] = {"startLine": finding.evidence.line}
+        result["locations"] = [{"physicalLocation": physical_location}]
     return result
 
 
