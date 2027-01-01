@@ -15,8 +15,8 @@ coverage==7.16.2
 cryptography==50.0.2 ; platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'
 cyclonedx-python-lib==11.12.0
 defusedxml==0.7.1
-docutils==0.23
-filelock==4.2.1
+docutils==0.23.1
+filelock==4.3.0
 id==1.6.1
 idna==3.20
 importlib-metadata==9.0.1 ; python_full_version < '3.12' and platform_machine != 'ppc64le' and platform_machine != 's390x'
@@ -28,14 +28,14 @@ jeepney==0.9.0 ; platform_machine != 'ppc64le' and platform_machine != 's390x' a
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 keyring==25.7.0 ; platform_machine != 'ppc64le' and platform_machine != 's390x'
-librt==0.16.0 ; platform_python_implementation != 'PyPy'
+librt==0.17.0 ; platform_python_implementation != 'PyPy'
 license-expression==30.4.4
-markdown-it-py==4.2.0
+markdown-it-py==4.3.0
 mdurl==0.1.2
 more-itertools==11.2.1 ; platform_machine != 'ppc64le' and platform_machine != 's390x'
 msgpack==1.2.3
-mypy==2.4.1
-mypy-extensions==1.1.0
+mypy==2.5.0
+mypy-extensions==1.2.0
 nh3==0.3.7
 packageurl-python==0.17.6
 packaging==26.3
@@ -64,9 +64,9 @@ requests-toolbelt==1.0.0
 rfc3986==2.0.0
 rich==15.0.0
 rpds-py==2026.9.1
-ruff==0.17.4
+ruff==0.17.8
 secretstorage==3.5.0 ; platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'
-setuptools==84.1.0
+setuptools==84.2.1
 shellingham==1.5.4
 sortedcontainers==2.4.0
 stevedore==5.9.1
@@ -74,10 +74,10 @@ tomli==2.5.0
 tomli-w==1.2.0
 twine==7.0.0
 typer==0.27.3
-types-jsonschema==4.26.0.20261006
-types-pyyaml==6.0.12.20261103
+types-jsonschema==4.26.0.20261224
+types-pyyaml==6.0.12.20261226
 typing-extensions==4.16.0
-typing-inspection==0.4.4
+typing-inspection==0.4.5
 urllib3==2.8.0
-uv==0.13.11
-zipp==4.1.0 ; python_full_version < '3.12' and platform_machine != 'ppc64le' and platform_machine != 's390x'
+uv==0.14.0
+zipp==4.1.2 ; python_full_version < '3.12' and platform_machine != 'ppc64le' and platform_machine != 's390x'
