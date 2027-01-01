@@ -1,8 +1,29 @@
 # B2 release-candidate preparation: v2.0.0-rc.1
 
-**Date:** 2026-11-13. **State:** Draft preparation only; no merge, protected tag, GitHub Release or publishing.
+**Original B2 record:** 2026-11-13. **State:** Draft preparation only; no merge, protected tag, GitHub Release or publishing.
 
-## Immutable source and earlier validation
+## 2027-01-01 — PR #77 technical checkpoint
+
+The branch incorporated `main` at `550e22a20a92ebcc9e3c3c04dd4f41352e76de89` in [128f2ce](https://github.com/goozcena-gnl/devops-automation-toolkit/commit/128f2cef3db212432c39bef89b0de7f47b201a9e). The subsequent [documentation revision](https://github.com/goozcena-gnl/devops-automation-toolkit/commit/37ee5cf26c55cede342a040c4cc7a5a7679d0358) clarified live discovery limits, empty allowlists and pre-release settings. All three review threads were resolved.
+
+GitHub reported 17 successful checks, including all 13 required contexts, for PR head `37ee5cf26c55cede342a040c4cc7a5a7679d0358`. All six workflows passed.
+
+[Security](https://github.com/goozcena-gnl/devops-automation-toolkit/actions/runs/53175092295), [CI](https://github.com/goozcena-gnl/devops-automation-toolkit/actions/runs/53175092429), [Documentation](https://github.com/goozcena-gnl/devops-automation-toolkit/actions/runs/53175092319), [Plumber CI/CD Security](https://github.com/goozcena-gnl/devops-automation-toolkit/actions/runs/53175092336), [Release Preflight](https://github.com/goozcena-gnl/devops-automation-toolkit/actions/runs/53175092333), [Integration](https://github.com/goozcena-gnl/devops-automation-toolkit/actions/runs/53175092387)
+
+Release Preflight checked out GitHub's temporary merge `0ed612575e6aa79e816a2dd9476c18f8999bef5c`. Both revisions have tree `b3569dd414a2e0ee6c7670be64eb1180426a6e0e`. The [validation artifact](https://github.com/goozcena-gnl/devops-automation-toolkit/actions/runs/53175092333/artifacts/18416565257) contains 659,116 bytes and expires on 2027-01-08 at 17:43:42 UTC.
+
+| Verified file | SHA-256 |
+| --- | --- |
+| `release-preflight-dist.zip` | `eb9ee820237febf0f67d2db980823a489494ab8719be8dc3a68b676a214b4e56` |
+| `devops_automation_toolkit-2.0.0rc1-py3-none-any.whl` | `3b7422e85fb0553678d78861db887dea0caae956511610f28abb58ca71bf78ac` |
+| `devops_automation_toolkit-2.0.0rc1.tar.gz` | `6b153e67b8b6aea0dd10c64136e6b34260b6189c82bf33eb14257a17c1c01fdf` |
+| `devops-automation-toolkit-2.0.0rc1.zip` | `bab138e9502fd9b82157dc49f10a95d24a47bdcfd384ba68365925ba9716fe77` |
+
+The downloaded ZIP matched the upload digest. All three entries in `SHA256SUMS.txt` verified. All 250 source paths and modes matched the tracked release set. The PowerShell collector matched its Git blob after converting the checkout's CRLF endings to LF as specified by `.gitattributes`.
+
+This checkpoint covers only the revision above. See [PR #77](https://github.com/goozcena-gnl/devops-automation-toolkit/pull/77) for subsequent checks, including those for the ledger update itself. **HOLD** remains in effect. All 13 [operational scenarios](kubernetes-v2-operational-acceptance.md) remain **NOT RUN**. Human approval of the major version and migration scope remains pending in [#78](https://github.com/goozcena-gnl/devops-automation-toolkit/issues/78).
+
+## Original branch point and earlier validation
 
 - Source commit on `main`: `f3033bb99645480cddb17d373bfe4fea4fee2952`.
 - Candidate branch: `chore/release-v2.0.0-rc.1-prep`, created from that exact source commit.
